@@ -23,13 +23,14 @@ Nota: dal 23 set 2026 il Lexar è montato via fstab su `/mnt/lexar` (non più `/
 cd "/mnt/lexar/SITO WEB/quantolistico-web"
 git pull
 # ... lavori ...
-git add -A
+git add <file cambiati>   # mai git add -A su main
 git status
 git commit -m "messaggio chiaro"
-git push
 ```
 
-Oppure: `./sync.sh pull` all'inizio e `./sync.sh push "messaggio"` alla fine.
+Push solo quando Andrea lo chiede.
+
+Oppure: `./sync.sh pull` all'inizio; `./sync.sh push "messaggio"` solo quando Andrea chiede il push.
 
 sync.sh agisce sul ramo attuale; su main si rifiuta. Su astro-migration ./sync.sh push spinge astro-migration: usalo solo quando Andrea chiede il push.
 

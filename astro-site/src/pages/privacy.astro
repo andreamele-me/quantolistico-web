@@ -1,0 +1,32 @@
+---
+import Scheda from '../layouts/Scheda.astro';
+
+const footerLinks = [
+  { href: 'index.html', label: 'Home' },
+  { href: 'chi-sono.html', label: 'Chi sono' },
+];
+---
+
+<Scheda
+  title="Privacy"
+  description="Come tratto i dati di chi mi scrive."
+  footerLinks={footerLinks}
+>
+  <h2>Chi tratta i dati</h2>
+  <p>Andrea Mele, Montano Lucino (CO). Contatto: <a href="mailto:mele.andrea@live.com">mele.andrea@live.com</a>.</p>
+
+  <h2>Quali dati</h2>
+  <p>Il sito non ha moduli, cookie né statistiche. Ricevo solo quello che mi scrivi per mail: nome, indirizzo email, il testo del messaggio e, se chiedi una lettura, data, ora e luogo di nascita.</p>
+
+  <h2>Perché</h2>
+  <p>Uso questi dati solo per risponderti e, se lo chiedi, per preparare la lettura. Non li uso per pubblicità e non li passo a nessuno.</p>
+
+  <h2>Per quanto tempo</h2>
+  <p>Li tengo per il tempo della risposta o della lettura e poi al massimo 24 mesi. Puoi chiedermi di cancellarli prima in qualsiasi momento.</p>
+
+  <h2>Servizi tecnici</h2>
+  <p>La posta passa da Microsoft (Outlook). Il sito è ospitato da GitHub e il traffico passa da Cloudflare, che per far funzionare il sito vedono l'indirizzo IP di chi visita. Questi servizi possono trattare dati anche fuori dall'Unione europea, con le garanzie previste dalla legge.</p>
+
+  <h2>I tuoi diritti</h2>
+  <p>Puoi chiedermi di vedere, correggere o cancellare i tuoi dati, oppure di non usarli più, scrivendo alla mail qui sopra. Puoi anche fare reclamo al Garante per la protezione dei dati personali.</p>
+</Scheda>

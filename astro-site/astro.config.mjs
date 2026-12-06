@@ -19,6 +19,7 @@ export default defineConfig({
         'https://quantolistico.it/chi-sono.html',
         'https://quantolistico.it/metodo.html',
         'https://quantolistico.it/contatti.html',
+        'https://quantolistico.it/privacy.html',
         'https://quantolistico.it/disegno-originario.html',
         'https://quantolistico.it/quantoptica.html',
         'https://quantolistico.it/quantoptica-luce-blu.html',
