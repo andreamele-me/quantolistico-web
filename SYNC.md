@@ -31,6 +31,26 @@ git push
 
 Oppure: `./sync.sh pull` all'inizio e `./sync.sh push "messaggio"` alla fine.
 
+Vale solo per main; su astro-migration vedi la sezione Checkout astro-migration.
+
+## Checkout astro-migration
+
+Se il checkout è astro-migration, non lanciare ./sync.sh push: spinge sempre origin main. Il sorgente non si unisce a main finché Andrea non lo chiede. A fine sessione, da quel ramo: git status, senza push.
+
+## Come si pubblica (verificato il 2026-12-06)
+
+`main` non è il sorgente: è l'export compilato di `astro-site/`. Una build di prova ha dato gli stessi file di `main` (22 pagine, sitemap, assets), salvo quattro file che esistono solo su `main`: `CNAME`, `.gitignore`, `SYNC.md`, `sync.sh`. Non esiste un workflow automatico: GitHub Pages serve ciò che c'è su `main`, quindi la copia si fa a mano.
+
+Si pubblica solo quando Andrea lo chiede.
+
+1. Da `astro-migration`, con il sorgente già committato: `(cd astro-site && npm run build) && rm -rf /tmp/ql-dist && cp -r astro-site/dist /tmp/ql-dist`. Genera `astro-site/dist/` (ignorata da git) e, prima di cambiare ramo, la copia fuori dal repo in `/tmp/ql-dist`.
+2. Passa su `main` (`git switch main`, albero pulito).
+3. Copia il contenuto di `/tmp/ql-dist` (non di `astro-site/dist`) nella radice, sopra i file esistenti. Non cancellare `CNAME`, `.gitignore`, `SYNC.md`, `sync.sh`. Rimuovi solo le pagine che non esistono più nella build.
+4. `git status`, controlla che cambino solo le pagine attese. Aggiungi solo i file della radice, mai `astro-site/` o `node_modules`; niente `git add -A` su `main`. Poi commit e `git push origin main`.
+5. Torna su `astro-migration`.
+
+Controllo dopo la pubblicazione: `https://quantolistico.it/` risponde 200 e `http://` fa 301 verso `https://`.
+
 ## Sul Nitro (solo se serve un mp4 sul sito)
 
 1. Esporta da PowerDirector un mp4 compresso.
