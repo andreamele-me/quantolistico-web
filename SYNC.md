@@ -19,11 +19,14 @@ Nota: dal 23 set 2026 il Lexar è montato via fstab su `/mnt/lexar` (non più `/
 
 ## Sul Mint (ogni sessione)
 
+Si lavora sempre su `astro-migration`. `main` si tocca solo con la procedura "Come si pubblica".
+
 ```bash
 cd "/mnt/lexar/SITO WEB/quantolistico-web"
+git checkout astro-migration
 git pull
 # ... lavori ...
-git add <file cambiati>   # mai git add -A su main
+git add <file cambiati>   # mai git add -A
 git status
 git commit -m "messaggio chiaro"
 ```
@@ -31,8 +34,6 @@ git commit -m "messaggio chiaro"
 Push solo quando Andrea lo chiede.
 
 Oppure: `./sync.sh pull` all'inizio; `./sync.sh push "messaggio"` solo quando Andrea chiede il push.
-
-sync.sh agisce sul ramo attuale; su main si rifiuta. Su astro-migration ./sync.sh push spinge astro-migration: usalo solo quando Andrea chiede il push.
 
 ## Checkout astro-migration
 
