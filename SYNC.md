@@ -31,11 +31,11 @@ git push
 
 Oppure: `./sync.sh pull` all'inizio e `./sync.sh push "messaggio"` alla fine.
 
-Vale solo per main; su astro-migration vedi la sezione Checkout astro-migration.
+sync.sh agisce sul ramo attuale; su main si rifiuta. Su astro-migration ./sync.sh push spinge astro-migration: usalo solo quando Andrea chiede il push.
 
 ## Checkout astro-migration
 
-Se il checkout è astro-migration, non lanciare ./sync.sh push: spinge sempre origin main. Il sorgente non si unisce a main finché Andrea non lo chiede. A fine sessione, da quel ramo: git status, senza push.
+sync.sh agisce sul ramo attuale; su main si rifiuta. Su astro-migration ./sync.sh push spinge astro-migration: usalo solo quando Andrea chiede il push. Il sorgente non si unisce a main finché Andrea non lo chiede. A fine sessione, da quel ramo: git status, senza push.
 
 ## Come si pubblica (verificato il 2026-12-06)
 

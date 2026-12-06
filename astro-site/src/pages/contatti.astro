@@ -1,0 +1,29 @@
+---
+import Scheda from '../layouts/Scheda.astro';
+
+const footerLinks = [
+  { href: 'index.html', label: 'Home' },
+  { href: 'chi-sono.html', label: 'Chi sono' },
+];
+---
+
+<Scheda
+  title="Contatti"
+  description="Come scrivere ad Andrea Mele: una sola mail per Quantoptica, Fotobiostimolazione e Il Disegno Originario."
+  tagline="Una mail, scritta a mano da me."
+  ctaSubject="Quantolistico%20contatti"
+  ctaLabel="Scrivimi"
+  disclaimer={["Per domande di salute chiedi a un medico. Qui rispondo su ottica, luce e sui percorsi descritti nelle pagine del sito."]}
+  footerLinks={footerLinks}
+>
+  <p class="bridge">Per ogni sezione del sito c'è un solo indirizzo: <a href="mailto:mele.andrea@live.com">mele.andrea@live.com</a>.</p>
+
+  <h2>Cosa scrivere</h2>
+  <p>Indica nell'oggetto di cosa parli (Quantoptica, Fotobiostimolazione, Il Disegno Originario): mi aiuta a risponderti prima. Rispondo di persona, senza moduli e senza risposte automatiche.</p>
+
+  <h2>Per Il Disegno Originario</h2>
+  <p>Se chiedi una lettura, serviranno nome, data, ora e luogo di nascita, come spiegato nella <a href="disegno-originario.html">pagina del percorso</a>. Se l'ora non è nota si procede comunque.</p>
+
+  <h2>I tuoi dati</h2>
+  <p>Quello che mi scrivi serve solo a risponderti e non lo passo a nessuno.</p>
+</Scheda>

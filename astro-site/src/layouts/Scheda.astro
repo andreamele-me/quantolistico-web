@@ -49,6 +49,15 @@ const {
   ogImage = '/assets/og-default.png',
 } = Astro.props;
 
+// Link Contatti sempre in fondo (non duplicato se la pagina lo ha già)
+const legalLinks: FooterLink[] = [
+  { href: 'contatti.html', label: 'Contatti' },
+];
+const allFooterLinks = [
+  ...footerLinks,
+  ...legalLinks.filter((l) => !footerLinks.some((f) => f.href === l.href)),
+];
+
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 const ogImageUrl = new URL(ogImage, Astro.site);
 ---
@@ -122,9 +131,9 @@ const ogImageUrl = new URL(ogImage, Astro.site);
 
     <footer>
       <p class="brand-line">Quantolistico</p>
-      {footerLinks.length > 0 && (
+      {allFooterLinks.length > 0 && (
         <p class="site-links">
-          {footerLinks.map((link, i) => (
+          {allFooterLinks.map((link, i) => (
             <>
               {i > 0 && ' '}
               <a href={link.href}>{link.label}</a>
