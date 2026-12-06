@@ -38,6 +38,7 @@ export default defineConfig({
         'https://quantolistico.it/fotobiostimolazione-fotone.html',
         'https://quantolistico.it/fotobiostimolazione-mitocondrio.html',
         'https://quantolistico.it/fotobiostimolazione-dose.html',
+        'https://quantolistico.it/fotobiostimolazione-sicurezza.html',
         'https://quantolistico.it/fotobiostimolazione-cosa-non-e.html',
       ],
       // Filtra via i duplicati senza .html che l'integrazione genera
